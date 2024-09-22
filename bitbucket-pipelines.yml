@@ -19,9 +19,11 @@ pipelines:
         deployment: production
         script:
           - echo $KEY_FILE
+          - echo $PWD
+          - cat -vTe /main.py
           - echo $GOOGLE_APPLICATION_CREDENTIALS_JSON > firebase-key.json
           - export GOOGLE_APPLICATION_CREDENTIALS=$PWD/firebase-key.json
-          - cat firebase-key.json
+          - cat -vTe firebase-key.json
           - pipe: atlassian/firebase-deploy:5.1.1
             variables:
               GOOGLE_APPLICATION_CREDENTIALS_JSON: $GOOGLE_APPLICATION_CREDENTIALS_JSON

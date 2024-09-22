@@ -20,7 +20,7 @@ pipelines:
         script:
           - echo $KEY_FILE
           - echo $PWD
-          - cat -vTe /main.py
+          - ls -R
           - echo $GOOGLE_APPLICATION_CREDENTIALS_JSON > firebase-key.json
           - export GOOGLE_APPLICATION_CREDENTIALS=$PWD/firebase-key.json
           - cat -vTe firebase-key.json

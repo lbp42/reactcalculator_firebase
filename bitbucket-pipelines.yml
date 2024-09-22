@@ -19,7 +19,8 @@ pipelines:
         deployment: production
         script:
           - pipe: atlassian/firebase-deploy:5.1.1
+            - echo $GOOGLE_APPLICATION_CREDENTIALS_JSON > firebase-key.json
+            - export GOOGLE_APPLICATION_CREDENTIALS=$PWD/firebase-key.json
             variables:
               GOOGLE_APPLICATION_CREDENTIALS_JSON: $GOOGLE_APPLICATION_CREDENTIALS_JSON
-              FIREBASE_TOKEN: $FIREBASE_TOKEN
               PROJECT_ID: $FIREBASE_PROJECT

@@ -21,6 +21,7 @@ pipelines:
           - ls -R
           - echo $GOOGLE_APPLICATION_CREDENTIALS_JSON > firebase-key.json
           - export GOOGLE_APPLICATION_CREDENTIALS=$PWD/firebase-key.json
+          - echo $GOOGLE_APPLICATION_CREDENTIALS
           - set -x
           - pipe: atlassian/firebase-deploy:5.1.1
             variables:
